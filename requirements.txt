@@ -1,5 +1,5 @@
-tensorflow
+ai-edge-litert
 numpy
 pillow
 gradio
-gdown
+gdownwn
