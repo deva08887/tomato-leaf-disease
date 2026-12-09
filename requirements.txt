@@ -1,5 +1,5 @@
-ai-edge-litert
+tflite-runtime
 numpy
 pillow
 gradio
-gdownwn
+gdown
