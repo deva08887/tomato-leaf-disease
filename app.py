@@ -2,14 +2,16 @@ import os
 import gdown
 import gradio as gr
 import numpy as np
-from tensorflow.keras.models import load_model
-from tensorflow.keras.preprocessing import image
+from ai_edge_litert.interpreter import Interpreter
 
-model_path = 'plant_disease_model.h5'
+model_path = 'plant_disease_model.tflite'
 if not os.path.exists(model_path):
-    gdown.download(id='1uy2tjLIQCS0eKjaTatvwW0h8UnlCqwtg', output=model_path, quiet=False)
+    gdown.download(id='1o-rLv2mW7Wa4JNPvO_kAdavz-HXAKo4j', output=model_path, quiet=False)
 
-model = load_model(model_path)
+interpreter = Interpreter(model_path=model_path)
+interpreter.allocate_tensors()
+input_details = interpreter.get_input_details()
+output_details = interpreter.get_output_details()
 
 class_names = [
     'Bacterial spot',
@@ -26,9 +28,11 @@ class_names = [
 
 def predict_leaf_disease(img):
     img = img.resize((224, 224))
-    img_array = image.img_to_array(img) / 255.0
+    img_array = np.array(img, dtype=np.float32) / 255.0
     img_array = np.expand_dims(img_array, axis=0)
-    pred = model.predict(img_array, verbose=0)[0]
+    interpreter.set_tensor(input_details[0]['index'], img_array)
+    interpreter.invoke()
+    pred = interpreter.get_tensor(output_details[0]['index'])[0]
     return {class_names[i]: float(pred[i]) for i in range(len(class_names))}
 
 interface = gr.Interface(
@@ -40,3 +44,4 @@ interface = gr.Interface(
 )
 
 interface.launch(server_name="0.0.0.0", server_port=10000)
+
