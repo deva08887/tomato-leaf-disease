@@ -1,9 +1,15 @@
+import os
+import gdown
 import gradio as gr
 import numpy as np
 from tensorflow.keras.models import load_model
 from tensorflow.keras.preprocessing import image
 
-model = load_model('plant_disease_model.h5')
+model_path = 'plant_disease_model.h5'
+if not os.path.exists(model_path):
+    gdown.download(id='1uy2tjLIQCS0eKjaTatvwW0h8UnlCqwtg', output=model_path, quiet=False)
+
+model = load_model(model_path)
 
 class_names = [
     'Bacterial spot',
@@ -33,4 +39,4 @@ interface = gr.Interface(
     description="Upload a clear photo of a tomato leaf to identify the disease instantly."
 )
 
-interface.launch()
+interface.launch(server_name="0.0.0.0", server_port=10000)
