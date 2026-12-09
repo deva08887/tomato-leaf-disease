@@ -2,7 +2,7 @@ import os
 import gdown
 import gradio as gr
 import numpy as np
-from ai_edge_litert.interpreter import Interpreter
+from tflite_runtime.interpreter import Interpreter
 
 model_path = 'plant_disease_model.tflite'
 if not os.path.exists(model_path):
