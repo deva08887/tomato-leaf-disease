@@ -1,4 +1,4 @@
-tflite-runtime
+ai-edge-litert
 numpy
 pillow
 gradio
